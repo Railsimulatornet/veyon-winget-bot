@@ -3,9 +3,8 @@ name: Veyon -> WinGet PR Automation
 on:
   workflow_dispatch:
   schedule:
-    # Zwei versetzte Prüftermine als Reserve bei ausgelassenen GitHub-Cron-Ereignissen.
+    # Alle zwei Stunden prüfen. Bei Bedarf ist ein manueller Start möglich.
     - cron: "17 */2 * * *"
-    - cron: "47 */2 * * *"
   repository_dispatch:
     types: [veyon_check_now]
 
