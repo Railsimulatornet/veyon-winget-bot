@@ -1,6 +1,8 @@
 name: Security & Workflow Validation
 
 on:
+  schedule:
+    - cron: '53 4 * * 5'
   pull_request:
   push:
     branches:
