@@ -61,7 +61,7 @@ pwsh -NoProfile -NonInteractive -File .\Submit-VeyonWingetUpdate.ps1 -CheckOnly
 
 Der Bot prüft um `17` und `47` Minuten nach jeder geraden UTC-Stunde. Das ergibt zwei zeitversetzte Versuche pro Zweistundenfenster. GitHub kann geplante Ausführungen verzögern oder auslassen; der zweite Termin ist eine zusätzliche Chance, keine Garantie. Manuelle Starts und `repository_dispatch` mit dem Ereignistyp `veyon_check_now` bleiben möglich.
 
-Unabhängig davon kontrolliert ein stündlicher **ChatGPT-Ausfallwächter** die GitHub-Läufe. Er meldet ausbleibende automatische Prüfungen nach mehr als vier Stunden, neue Fehler und fehlende WinGet-Aktualisierungen. Dieser Wächter läuft **außerhalb von GitHub** und ist nicht Teil des Repositories; er löst keine Workflows selbst aus. Bei öffentlichen Repositories deaktiviert GitHub den Zeitplan nach 60 Tagen ohne Aktivität. Auch davor warnt der Wächter.
+Unabhängig davon kontrolliert ein stündlicher **externer Ausfallwächter** die GitHub-Läufe. Er meldet ausbleibende automatische Prüfungen nach mehr als vier Stunden, neue Fehler und fehlende WinGet-Aktualisierungen. Dieser Wächter läuft **außerhalb von GitHub** und ist nicht Teil des Repositories; er löst keine Workflows selbst aus. Bei öffentlichen Repositories deaktiviert GitHub den Zeitplan nach 60 Tagen ohne Aktivität. Auch davor warnt der Wächter.
 
 1. Stabile Veyon-Releases und Windows-Installer ermitteln.
 2. Vorhandenes WinGet-Manifest laden und URL sowie Asset-Digests vergleichen.
@@ -143,7 +143,7 @@ pwsh -NoProfile -NonInteractive -File .\Submit-VeyonWingetUpdate.ps1 -CheckOnly
 
 Checks are scheduled at minute `17` and `47` of every even UTC hour: two staggered attempts in each two-hour window. GitHub may delay or drop schedule events; the second attempt improves the chances but does not guarantee execution. Manual runs and `repository_dispatch` with event type `veyon_check_now` remain available.
 
-A separate **hourly ChatGPT outage monitor** checks GitHub workflow runs independently of GitHub's scheduler. It alerts on missing scheduled runs (over four hours), new failures, and missing WinGet updates. This monitor is managed **outside this repository** and does not dispatch runs. GitHub automatically disables scheduled workflows on public repositories after 60 days without activity; the monitor warns about that risk too.
+A separate **hourly external outage monitor** checks GitHub workflow runs independently of GitHub's scheduler. It alerts on missing scheduled runs (over four hours), new failures, and missing WinGet updates. This monitor is managed **outside this repository** and does not dispatch runs. GitHub automatically disables scheduled workflows on public repositories after 60 days without activity; the monitor warns about that risk too.
 
 1. Identify stable Veyon releases and Windows installers.
 2. Load the existing WinGet manifest and compare URLs and asset digests.
